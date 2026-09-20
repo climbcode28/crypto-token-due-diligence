@@ -1,0 +1,19 @@
+{
+  "notice": "SYNTHETIC evaluation only. These are invented assets, venues and source facts, not investment research.",
+  "as_of": "2026-09-17T12:00:30Z",
+  "source": "fixture-market",
+  "rows": [
+    {"id":"coingecko:atlas-example","name":"Atlas Example","symbol":"ATL","category":"crypto","sector":"settlement","history_days":180,"spot_volume_usd":"2200000","pair_volume_usd":"300000","volume_scope":"spot","venue":"coinbase","active":true,"depth":true,"concentration":"0.85","lead":"catalyst","market_cap_usd":"150000"},
+    {"id":"fixture:concentrated","name":"Concentrated Example","symbol":"CNR","category":"crypto","sector":"meme","history_days":120,"spot_volume_usd":"4000000","pair_volume_usd":"3600000","volume_scope":"spot","venue":"kraken","active":true,"depth":true,"concentration":"0.90","lead":"volume_change","market_cap_usd":"2000000"},
+    {"id":"fixture:delisted","name":"Delisted Example","symbol":"DEL","category":"crypto","sector":"settlement","history_days":200,"spot_volume_usd":"5000000","pair_volume_usd":null,"volume_scope":"spot","venue":"coinbase","active":false,"depth":false,"concentration":null,"lead":"catalyst"},
+    {"id":"fixture:stable","name":"Stable Example","symbol":"USDZ","category":"stablecoin","sector":"payments","history_days":500,"spot_volume_usd":"6000000","pair_volume_usd":"2000000","volume_scope":"spot","venue":"coinbase","active":true,"depth":false,"concentration":"0.8","lead":null},
+    {"id":"fixture:wrapped","name":"Wrapped Atlas","symbol":"WATL","category":"wrapped","sector":"settlement","history_days":180,"spot_volume_usd":"2500000","pair_volume_usd":"500000","volume_scope":"spot","venue":"coinbase","active":true,"depth":false,"concentration":"0.8","lead":"catalyst","wrapped_of":"coingecko:atlas-example"},
+    {"id":"fixture:derivatives","name":"Perpetual Volume Example","symbol":"PERPZ","category":"crypto","sector":"settlement","history_days":120,"spot_volume_usd":"90000000","pair_volume_usd":"5000000","volume_scope":"derivatives","venue":"coinbase","active":true,"depth":false,"concentration":null,"lead":"catalyst"},
+    {"id":"fixture:nodepth","name":"Missing Depth Example","symbol":"NDP","category":"crypto","sector":"settlement","history_days":150,"spot_volume_usd":"4000000","pair_volume_usd":"500000","volume_scope":"spot","venue":"coinbase","active":true,"depth":false,"concentration":"0.7","lead":"catalyst"},
+    {"id":"fixture:new","name":"New Listing Example","symbol":"NEWZ","category":"crypto","sector":"meme","history_days":7,"spot_volume_usd":"4000000","pair_volume_usd":"500000","volume_scope":"spot","venue":"kraken","active":true,"depth":true,"concentration":"0.7","lead":"catalyst"},
+    {"id":"fixture:thin","name":"Thin Example","symbol":"THINZ","category":"crypto","sector":"settlement","history_days":90,"spot_volume_usd":"1999999","pair_volume_usd":"249999","volume_scope":"spot","venue":"coinbase","active":true,"depth":true,"concentration":"0.6","lead":"catalyst"},
+    {"id":"fixture:boundary","name":"Boundary Example","symbol":"BOUND","category":"crypto","sector":"settlement","history_days":90,"spot_volume_usd":"2000000","pair_volume_usd":"250000","volume_scope":"spot","venue":"coinbase","active":true,"depth":true,"concentration":"0.6","lead":null},
+    {"id":"fixture:leveraged","name":"Leveraged Example","symbol":"LEVZ","category":"leveraged","sector":"derivatives","history_days":300,"spot_volume_usd":"3000000","pair_volume_usd":"1000000","volume_scope":"spot","venue":"coinbase","active":true,"depth":true,"concentration":"0.6","lead":"catalyst"},
+    {"id":"fixture:unknown","name":"Unknown Example","symbol":"UNKZ","category":null,"sector":null,"history_days":null,"spot_volume_usd":null,"pair_volume_usd":null,"volume_scope":"aggregate_unknown","venue":"coinbase","active":false,"depth":false,"concentration":null,"lead":null}
+  ]
+}

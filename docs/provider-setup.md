@@ -49,6 +49,17 @@ for its seven registered mainnets. `--provider public` ignores the configuration
 (or `auto`) uses the configured dRPC endpoint when its key is set and the chain's public
 default otherwise. All live commands still require `--allow-network` and host network permission.
 
+## Market-research scope
+
+`crypto-research` uses the same private configuration and standing authorization. Its public
+market-data baseline needs no key; dRPC does not provide paid X, Coinalyze or aggregator access.
+Existing specialist collectors cannot currently enforce all smaller parent byte/request limits,
+so the market-research handoff records `not_attempted/budget_incompatible` and uses documentary
+or explorer evidence where appropriate. This is a composition limit, not failed credentials.
+See the [research source contract](../skills/crypto-research/references/sources.md#existing-configuration-and-focused-on-chain-work)
+and [acceptance record](reviews/crypto-research-acceptance.md). Never enlarge a grant or remap an
+endpoint to bypass the boundary.
+
 ## Research and maintenance
 
 Start each investigation in a new ignored `research/` directory. Preserve the original

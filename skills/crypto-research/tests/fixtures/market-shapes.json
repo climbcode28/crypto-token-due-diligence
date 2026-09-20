@@ -1,0 +1,16 @@
+{
+  "notice": "SYNTHETIC fixture values, modeled on Phase 1 response shapes; not market observations.",
+  "coingecko": [
+    {"id":"bitcoin","name":"Bitcoin","symbol":"btc","current_price":100,"market_cap":1000000,"total_volume":0,"circulating_supply":10000,"total_supply":10000,"max_supply":21000,"last_updated":"2026-09-17T12:00:00.000Z","price_change_percentage_24h_in_currency":2,"price_change_percentage_7d_in_currency":5,"price_change_percentage_30d_in_currency":10}
+  ],
+  "coinmarketcap": {
+    "status":{"error_code":"0","credit_count":1,"timestamp":"2026-09-17T12:00:01Z"},
+    "data":[{"id":1,"name":"Bitcoin","symbol":"BTC","slug":"bitcoin","last_updated":"2026-09-17T12:00:00Z","date_added":"2010-01-01T00:00:00Z","circulating_supply":10000,"total_supply":10000,"max_supply":21000,"quote":[{"id":2781,"symbol":"USD","price":100,"market_cap":1000000,"volume_24h":0,"percent_change_24h":2,"percent_change_7d":5,"percent_change_30d":10,"last_updated":"2026-09-17T12:00:00Z"}]}]
+  },
+  "kraken_product":{"error":[],"result":{"XXBTZUSD":{"altname":"XBTUSD","wsname":"XBT/USD","base":"XXBT","quote":"ZUSD","status":"online"}}},
+  "coinbase_product":{"id":"BTC-USD","base_currency":"BTC","quote_currency":"USD","status":"online","trading_disabled":false,"cancel_only":false,"post_only":false,"limit_only":false,"auction_mode":false},
+  "kraken_book":{"error":[],"result":{"XXBTZUSD":{"bids":[["99","2",1789646400],["98","3",1789646300]],"asks":[["101","4",1789646400],["102","5",1789646300]]}}},
+  "coinbase_book":{"bids":[["99","2",1],["98","3",2]],"asks":[["101","4",1],["102","5",2]],"time":"2026-09-17T12:00:00.000000648Z","sequence":42,"auction_mode":false},
+  "kraken_candles":{"error":[],"result":{"XXBTZUSD":[[1789635600,"9","11","8","10","10","2",3],[1789639200,"10","13","9","12","11","3",4],[1789642800,"12","16","11","15","14","4",5],[1789646400,"15","18","14","17","16","1",1]],"last":1789646400}},
+  "coinbase_candles":[[1789646400,14,18,15,17,1],[1789642800,11,16,12,15,4],[1789639200,9,13,10,12,3],[1789635600,8,11,9,10,2]]
+}

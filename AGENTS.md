@@ -2,15 +2,18 @@
 
 - Canonical editable skills live in `skills/crypto-token-due-diligence`,
   `skills/crypto-evm-token-due-diligence`, `skills/crypto-solana-token-due-diligence`,
-  `skills/deep-plan` and `skills/implement-review-improve`.
+  `skills/deep-plan`, `skills/implement-review-improve` and `skills/crypto-research`.
   Codex discovers EVM diligence through the project-local symlink
   `.agents/skills/crypto-evm-token-due-diligence` to its canonical folder. Keep EVM
   registration project-only on the maintainer's machine; do not add or modify Personal
   registrations during repository maintenance. Recipients who explicitly run `install.sh`
-  opt into Personal links for all five skills; that packaging path does not require
+  opt into Personal links for all six skills; that packaging path does not require
   changing the maintainer's existing registrations.
   The router only classifies candidate format; specialists verify identity and share the
-  original request deadline. Retired crypto-research is not an active skill.
+  original request deadline. The new `skills/crypto-research` researches native/CEX asset
+  markets, comparisons and bounded discovery; it is separate from the exact-address router.
+  It reuses a retired skill name without restoring archived code. Its project registrations
+  use shared Codex/Claude symlinks and a Cursor pointer; keep maintainer registrations project-only.
 - `.claude/skills/crypto-evm-token-due-diligence` is the Claude Code copy of the EVM skill.
   Edit the canonical folder first, then mirror the change there per its `CLAUDE-CODE-PORT.md`.
 - `skills/deep-plan` and `skills/implement-review-improve` are the shared workflow skills, explicit

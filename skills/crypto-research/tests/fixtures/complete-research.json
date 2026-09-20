@@ -1,0 +1,126 @@
+{
+  "coingecko": [
+    {
+      "id": "atlas-example",
+      "name": "Atlas Example",
+      "symbol": "atl",
+      "current_price": 15,
+      "market_cap": 150000,
+      "total_volume": 1200000,
+      "circulating_supply": 10000,
+      "total_supply": 10000,
+      "max_supply": 21000,
+      "last_updated": "2026-09-17T12:00:00.000Z",
+      "price_change_percentage_24h_in_currency": 2,
+      "price_change_percentage_7d_in_currency": 5,
+      "price_change_percentage_30d_in_currency": 10
+    }
+  ],
+  "coinbase_product": {
+    "id": "ATL-USD",
+    "base_currency": "ATL",
+    "quote_currency": "USD",
+    "status": "online",
+    "trading_disabled": false,
+    "cancel_only": false,
+    "post_only": false,
+    "limit_only": false,
+    "auction_mode": false
+  },
+  "coinbase_candles": [
+    [
+      1789646400,
+      14.99,
+      15.06,
+      15,
+      15.02,
+      200
+    ],
+    [
+      1789642800,
+      14.94,
+      15.02,
+      14.95,
+      15,
+      1500
+    ],
+    [
+      1789639200,
+      14.89,
+      14.97,
+      14.9,
+      14.95,
+      1200
+    ],
+    [
+      1789635600,
+      14.8,
+      14.92,
+      14.85,
+      14.9,
+      1000
+    ]
+  ],
+  "coinbase_book": {
+    "bids": [
+      [
+        "14.99",
+        "10000",
+        20
+      ],
+      [
+        "14.90",
+        "10000",
+        20
+      ],
+      [
+        "14.84",
+        "10000",
+        20
+      ]
+    ],
+    "asks": [
+      [
+        "15.01",
+        "10000",
+        20
+      ],
+      [
+        "15.10",
+        "10000",
+        20
+      ],
+      [
+        "15.16",
+        "10000",
+        20
+      ]
+    ],
+    "time": "2026-09-17T12:00:00.000000648Z",
+    "sequence": 42,
+    "auction_mode": false
+  },
+  "notice": "SYNTHETIC richer complete-report acceptance case; separate from the deliberately sparse/conflicting research-market.json evaluation packet.",
+  "additional_sources": {
+    "supply": {
+      "url": "https://project.invalid/supply-schedule",
+      "excerpt": "SYNTHETIC primary schedule checked September 17, 2026: 10,000 ATL circulating and 10,000 currently issued; maximum 21,000. Issuance of 2,000 additional transferable ATL is scheduled for November 1, 2026. No further issuance or release is scheduled through October 8. Future issuance could change through an approved governance decision; the September 20 discussion has no binding vote."
+    },
+    "adoption": {
+      "url": "https://analytics.invalid/atlas-usage",
+      "excerpt": "SYNTHETIC measured August activity: 12,000 settlements, versus 10,000 in July. Paying repeat users fell from 1,000 to 850 as incentive payments increased from 2,000 to 4,000 ATL. Operator fees rose, but the unchanged token contract grants holders no distribution right. These observations weaken durable demand despite rising headline transactions."
+    },
+    "liquidity": {
+      "url": "https://exchange.invalid/ATL-USD/activity",
+      "excerpt": "SYNTHETIC exchange observation at September 17, 2026 12:00 UTC: ATL/USD has traded continuously for 180 days. Confirmed venue spot turnover was USD 1.1 million in the preceding 24 hours; other confirmed spot venues contributed USD 0.1 million. The captured book spans both one-percent midpoint boundaries. One venue dominates this small asset; depth is a snapshot and is not a future execution guarantee."
+    },
+    "positioning": {
+      "url": "https://exchange.invalid/ATL-PERP/metrics",
+      "excerpt": "SYNTHETIC verified ATL perpetual, September 17, 2026 12:00 UTC: current notional open interest USD 0.2 million; trailing eight-hour settled funding +0.005 percent. Open interest is unchanged from the same time yesterday. This small observed venue is not global derivatives coverage and does not establish absence of hidden leverage."
+    },
+    "regime": {
+      "url": "https://analytics.invalid/regime",
+      "excerpt": "SYNTHETIC benchmark dataset updated September 17, 2026 12:00 UTC, based on continuous 90-day USD spot series. Aligned 7-day BTC return +2 percent, ETH +1 percent; aligned 30-day BTC +4 percent, ETH +3 percent. The latest hourly closes exceed their preceding two closes. Aggregate observed spot turnover is flat over the same seven-day windows. No scheduled macro release is identified in the next three days of the captured calendar; global liquidity and distant event coverage are incomplete."
+    }
+  }
+}

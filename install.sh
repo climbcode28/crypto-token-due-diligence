@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Install the token-diligence and workflow skills for your user account so they work in every project.
+# Install the market-research, token-diligence and workflow skills for your user account so they work in every project.
 #
 #   ./install.sh            symlink the skills into ~/.claude/skills and ~/.agents/skills
 #                           (Cursor reads ~/.agents/skills too; inside this folder it also
@@ -18,7 +18,7 @@ MODE="link"
 CLAUDE_DIR="${HOME}/.claude/skills"
 CLAUDE_AGENTS_DIR="${HOME}/.claude/agents"
 CODEX_DIR="${HOME}/.agents/skills"
-SKILLS="crypto-token-due-diligence crypto-evm-token-due-diligence crypto-solana-token-due-diligence deep-plan implement-review-improve"
+SKILLS="crypto-research crypto-token-due-diligence crypto-evm-token-due-diligence crypto-solana-token-due-diligence deep-plan implement-review-improve"
 AGENTS="evm-liquidity-lane.md evm-project-lane.md phase-reviewer.md"
 
 install_one() {
@@ -61,6 +61,7 @@ echo "Claude Code (personal skills in $CLAUDE_DIR):"
 install_one "$CLAUDE_DIR" "crypto-evm-token-due-diligence" "$HERE/.claude/skills/crypto-evm-token-due-diligence"
 install_one "$CLAUDE_DIR" "crypto-token-due-diligence" "$HERE/skills/crypto-token-due-diligence"
 install_one "$CLAUDE_DIR" "crypto-solana-token-due-diligence" "$HERE/skills/crypto-solana-token-due-diligence"
+install_one "$CLAUDE_DIR" "crypto-research" "$HERE/skills/crypto-research"
 install_one "$CLAUDE_DIR" "deep-plan" "$HERE/skills/deep-plan"
 install_one "$CLAUDE_DIR" "implement-review-improve" "$HERE/skills/implement-review-improve"
 echo "Claude Code subagents, research lanes and the read-only phase reviewer (personal agents in $CLAUDE_AGENTS_DIR):"
@@ -72,7 +73,7 @@ for s in $SKILLS; do install_one "$CODEX_DIR" "$s" "$HERE/skills/$s"; done
 echo
 echo "Done. Start a new Claude Code or Codex session; the skills appear as"
 echo "  /crypto-token-due-diligence, /crypto-evm-token-due-diligence, /crypto-solana-token-due-diligence,"
-echo "  /deep-plan, /implement-review-improve                       (Claude Code and Cursor)"
+echo "  /crypto-research, /deep-plan, /implement-review-improve                       (Claude Code and Cursor)"
 echo "  \$crypto-token-due-diligence, \$crypto-evm-token-due-diligence, \$crypto-solana-token-due-diligence,"
-echo "  \$deep-plan, \$implement-review-improve                     (Codex)"
+echo "  \$crypto-research, \$deep-plan, \$implement-review-improve                     (Codex)"
 echo "Both specialists use public RPC by default; optional dRPC setup: README.md, section 'Set an RPC endpoint'."

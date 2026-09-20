@@ -1,0 +1,4 @@
+interface:
+  display_name: "Crypto Research"
+  short_description: "Evidence-led token research, comparisons and discovery"
+  default_prompt: "Use $crypto-research to assess this token across days, weeks and months with concise evidence-linked takeaways."
