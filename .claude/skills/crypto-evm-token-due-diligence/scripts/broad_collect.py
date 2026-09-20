@@ -792,7 +792,7 @@ class Pipeline:
                 served = None
             return {"stage": stage, "category": "chain_mismatch", "rpc_chain_id": served, "requested_chain_id": self.target["chain_id"],
                     "message": f"The RPC endpoint answered eth_chainId with chain {served}, not the requested chain {self.target['chain_id']}.",
-                    "next_step": f"Point the RPC URL variable (ROBINHOOD_DRPC_URL or --rpc-url-env) at an endpoint for chain {self.target['chain_id']} "
+                    "next_step": f"Point the chain-specific RPC URL variable (or explicit --rpc-url-env) at an endpoint for chain {self.target['chain_id']} "
                                  "and re-run the identical start command; this run directory accepts the restart."}
         category = acquisition.get("failure_category") or row.get("observation_status") or "unknown"
         statuses = {k: v.get("status") for k, v in self.discovery.items() if isinstance(v, dict)}

@@ -30,10 +30,18 @@ Both specialists work with public RPC by default. This repository ships no crede
 
 | Variable | Purpose |
 | --- | --- |
-| `ROBINHOOD_DRPC_URL` | EVM public or credential-free dRPC HTTPS endpoint; automatic public selection works without it. |
+| `ETHEREUM_DRPC_URL` | Ethereum mainnet (1) endpoint; e.g. `https://lb.drpc.live/ethereum`. |
+| `BSC_DRPC_URL` | Binance Smart Chain mainnet (56) endpoint; e.g. `https://lb.drpc.live/bsc`. |
+| `BASE_DRPC_URL` | Base mainnet (8453) endpoint; e.g. `https://lb.drpc.live/base`. |
+| `ROBINHOOD_DRPC_URL` | Robinhood mainnet (4663) endpoint; automatic public selection works without it. |
 | `SOLANA_RPC_URL` | Optional override for Solana's public endpoint. |
 | `SOLANA_DRPC_URL` | Optional dRPC endpoint for Solana; defaults to `https://lb.drpc.org/solana`. |
 | `DRPC_API_KEY` | Shared dRPC authentication key, sent as a header rather than embedded in URLs. |
+
+All four EVM exports can coexist. Without `--rpc-url-env`, EVM selects only the variable mapped to the requested chain;
+unset mappings use the built-in public endpoint. It never borrows another chain's export.
+An explicit `--rpc-url-env NAME` selects that variable instead; live `eth_chainId` must
+still match. Use plain HTTPS URLs, not Markdown links or backslashes in variable names.
 
 EVM dRPC use needs the configured endpoint and the key; Solana dRPC use needs the key (and
 optionally `SOLANA_DRPC_URL`); public use needs no private configuration. Never print the

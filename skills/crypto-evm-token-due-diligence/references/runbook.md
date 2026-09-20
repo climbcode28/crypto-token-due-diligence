@@ -113,8 +113,10 @@ authorization), source `"$HOME/.config/crypto-research/env"` with tracing disabl
 suppressed output in the **same shell invocation** before `start` (stop that invocation if
 sourcing fails) and replace the public arguments with `--provider auto --allow-network`:
 dRPC when the key is present, the built-in public endpoint otherwise, with no consent
-question (`--cost-policy paid --allow-paid` are accepted but add nothing). The configured
-endpoint serves one chain; for another chain use `--provider public`. Use the same flags
+question (`--cost-policy paid --allow-paid` are accepted but add nothing). Automatic selection uses only the target chain's export: `ETHEREUM_DRPC_URL` for 1,
+`BSC_DRPC_URL` for 56, `BASE_DRPC_URL` for 8453, `ROBINHOOD_DRPC_URL` for 4663.
+An unset mapping uses public RPC; `--rpc-url-env NAME` explicitly overrides selection.
+Never apply one network's endpoint to another network. Use the same flags
 on every later collection. For a configured free endpoint, use
 `--provider generic --allow-network --cost-policy free` and its URL export.
 

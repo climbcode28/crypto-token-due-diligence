@@ -25,7 +25,7 @@ import time
 from urllib.parse import urlencode, urlsplit
 import uuid
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 SCHEMA = "crypto-research-v1"
 MIB = 1024 * 1024
 MAX_RESPONSE = 2 * MIB
@@ -896,7 +896,7 @@ sys.path.insert(0,sys.argv[1]); q=json.load(sys.stdin)
 try:
  if q['family']=='evm':
   import rpc_collect as m
-  a=SimpleNamespace(provider=q['provider'],chain_id=q['chain_id'],rpc_url_env='ROBINHOOD_DRPC_URL',auth_env=None,auth_header='Authorization',allow_network=q['allow_network'],cost_policy=None,allow_paid=False)
+  a=SimpleNamespace(provider=q['provider'],chain_id=q['chain_id'],rpc_url_env=None,auth_env=None,auth_header='Authorization',allow_network=q['allow_network'],cost_policy=None,allow_paid=False)
   route=m.provider_availability(a); url,origin=m.selected_endpoint(a)
   configured=origin=='configured'; selected='drpc' if m.is_drpc_host(urlsplit(url).hostname) else 'public'
   match=(not configured) or q.get('configured_chain_id')==q['chain_id']

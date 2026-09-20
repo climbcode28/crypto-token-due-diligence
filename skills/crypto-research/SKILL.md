@@ -9,7 +9,7 @@ Research one named asset's spot upside and downside, with a brief neutral explan
 project and token. Use 1–3 days, 1–3 weeks and 1–3 months, prioritizing the weeks thesis without
 blending the three judgments. Deliver conditional research, not personalized trading instructions.
 
-Version 1.1.0 supports **single-token research, named comparisons and bounded discovery**, with
+Version 1.1.1 supports **single-token research, named comparisons and bounded discovery**, with
 balanced or explicit deep research in each mode. A single target stays the primary workflow;
 never start a market scan for a ticker. Read [discovery and deep research](references/discovery.md)
 when comparing, screening or increasing depth. Normal skill discovery is allowed. Codex and Claude use the shared canonical skill; Cursor uses
@@ -122,7 +122,9 @@ The [mode-specific reference](references/discovery.md) defines fields, threshold
 For a material issued-token question, resolve the sibling EVM/Solana skill from the canonical
 skills parent, then read its current supported interface and policy. Reuse the existing external
 environment with tracing off in the same invocation; a matching configured dRPC key already gives
-bounded read-only authorization. Do not create new credentials, change selection, or ask again for
+bounded read-only authorization. Ethereum (chain 1), BSC (56), Base (8453) and Robinhood (4663)
+use their chain-specific dRPC environment variables; see the source reference for the mapping and
+offline preflight example. Do not create new credentials, change selection, or ask again for
 that standing authorization. A dRPC key does not unlock market-data or X subscriptions.
 
 The current broad/focused collector interfaces **cannot enforce every parent byte/request grant**.

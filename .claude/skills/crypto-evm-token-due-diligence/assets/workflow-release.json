@@ -1,9 +1,10 @@
 {
-  "workflow_version": "3.6.2",
-  "backend_engine_version": "3.9.2",
+  "workflow_version": "3.6.3",
+  "backend_engine_version": "3.9.3",
   "reporting_engine_version": "2.6.3",
-  "date": "2026-09-14",
+  "date": "2026-09-20",
   "changes": [
+    "Chain-specific configured endpoint selection for Ethereum (1), BSC (56), Base (8453) and Robinhood (4663), with explicit overrides, public opt-out and no cross-chain export reuse. Offline isolation and preset regressions; no schema or budget changes.",
     "Backend 3.9.2 / pipeline note 1.0.3: the LP custody finding survives for tokens whose positions come only from GoPlus or log-scan presets (ranked live canonical-pool positions, closed positions counted).",
     "The report states its RPC access route: start records provider.json, bundle assembly copies it into the manifest's context.access_route, and the rendered report prints it under Investigation context (backend 3.9.1, reporting 2.6.3).",
     "Provider policy: a configured dRPC key is the standing authorization; collectors take --provider auto --allow-network with no paid-use flags or consent question; step 1, the runbook's network and denial-recovery sections, the backend reference and docs/provider-setup.md say so; the documented start budget is 360 of the 400 ceiling. Backend 3.9.0.",

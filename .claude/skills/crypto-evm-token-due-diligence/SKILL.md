@@ -92,8 +92,10 @@ Follow [runbook.md](references/runbook.md); the commands are exact. In order:
    shell call as every collector and pass `--provider auto --allow-network`; the backend
    uses dRPC when the key is present and the chain's
    [built-in public endpoint](references/public-rpc.md) otherwise, so no paid-use flag or
-   consent question is needed; a chain the configured endpoint does not serve uses
-   `--provider public`. `invocation_required` means `--allow-network` was omitted,
+   consent question is needed. Automatic selection uses `ETHEREUM_DRPC_URL` (1),
+   `BSC_DRPC_URL` (56), `BASE_DRPC_URL` (8453), or `ROBINHOOD_DRPC_URL` (4663);
+   unset mappings use public RPC. Never reuse another chain's export.
+   `--rpc-url-env NAME` explicitly overrides selection. `invocation_required` means `--allow-network` was omitted,
    not provider failure; `ready` is offline and proves nothing about the token.
    `--provider public --cost-policy free` forces the credential-free route.
    Before the first live shell call, apply the runbook's **Network execution context**

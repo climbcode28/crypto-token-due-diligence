@@ -140,7 +140,7 @@ class OptionalRpcTests(unittest.TestCase):
             root = Path(td)
             pp = root/"plan.json"; write_new(pp, plan())
             argv = ["rpc_collect.py", str(pp), "--out", str(root/"collection"),
-                    "--cache", str(root/"cache.sqlite"), "--provider", "drpc"]
+                    "--cache", str(root/"cache.sqlite"), "--provider", "drpc", "--rpc-url-env", "ROBINHOOD_DRPC_URL"]
             stdout = io.StringIO()
             with patch.dict(os.environ, {"ROBINHOOD_DRPC_URL": "https://lb.drpc.live/robinhood-mainnet",
                                          "DRPC_API_KEY": "TEST-SECRET"}, clear=True), \
@@ -166,7 +166,7 @@ class OptionalRpcTests(unittest.TestCase):
                     "--cache", str(root/"cache.sqlite"), "--provider", "drpc",
                     "--allow-network", "--cost-policy", "paid", "--allow-paid", "--max-requests", "4"]
             Investigation.create(root / "session.sqlite", 100, 120).close()
-            argv.extend(["--session", str(root / "session.sqlite")])
+            argv.extend(["--session", str(root / "session.sqlite"), "--rpc-url-env", "ROBINHOOD_DRPC_URL"])
             stdout = io.StringIO()
             with patch.dict(os.environ, {"ROBINHOOD_DRPC_URL": "https://lb.drpc.live/robinhood-mainnet",
                                          "DRPC_API_KEY": "TEST-SECRET"}, clear=True), \
@@ -187,7 +187,7 @@ class OptionalRpcTests(unittest.TestCase):
             private.write_text("export ROBINHOOD_DRPC_URL='https://lb.drpc.live/robinhood-mainnet'\n"
                                "export DRPC_API_KEY='SYNTHETIC-SECRET'\n")
             prefix = 'set +x\nsource "$1" >/dev/null 2>&1 || exit 2\nshift\nexec "$@"\n'
-            command = [sys.executable, str(SCRIPTS/"rpc_collect.py"), "--check-availability", "--provider", "drpc"]
+            command = [sys.executable, str(SCRIPTS/"rpc_collect.py"), "--check-availability", "--chain-id", "4663", "--provider", "drpc"]
             flags = ["--allow-network", "--cost-policy", "paid", "--allow-paid"]
             for extra, expected in [([], "invocation_required"), (["--allow-network"], "ready"), (["--provider", "auto", "--allow-network"], "ready"), (flags, "ready")]:
                 result = subprocess.run(["/bin/bash", "--noprofile", "--norc", "-c", prefix,
@@ -291,7 +291,7 @@ class OptionalRpcTests(unittest.TestCase):
                     "--cache", str(root / "cache.sqlite"), "--allow-network", "--cost-policy", "free",
                     "--max-requests", "6"]
             Investigation.create(root / "session.sqlite", 100, 120).close()
-            argv.extend(["--session", str(root / "session.sqlite")])
+            argv.extend(["--session", str(root / "session.sqlite"), "--rpc-url-env", "ROBINHOOD_DRPC_URL"])
             stdout = io.StringIO()
             with patch.dict(os.environ, {"ROBINHOOD_DRPC_URL": "https://example.invalid/"}, clear=True), \
                  patch.object(sys, "argv", argv), patch.object(rpc_collect, "configured_transport", return_value=FakeRpc()), \
@@ -347,7 +347,7 @@ class OptionalRpcTests(unittest.TestCase):
                 argv = ["rpc_collect.py", str(pp), "--out", str(root/"collection"),
                         "--cache", str(root/"cache.sqlite"), "--allow-network", "--cost-policy", "free"]
                 Investigation.create(root / "session.sqlite", 100, 120).close()
-                argv.extend(["--session", str(root / "session.sqlite")])
+                argv.extend(["--session", str(root / "session.sqlite"), "--rpc-url-env", "ROBINHOOD_DRPC_URL"])
                 stdout = io.StringIO()
                 with patch.dict(os.environ, {"ROBINHOOD_DRPC_URL": "https://example.invalid/"}, clear=True), \
                      patch.object(sys, "argv", argv), patch.object(rpc_collect, "configured_transport", return_value=fake), \

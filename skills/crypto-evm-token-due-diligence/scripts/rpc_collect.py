@@ -212,6 +212,12 @@ PUBLIC_RPC_ENDPOINTS = {
     42161: "https://arb1.arbitrum.io/rpc",
 }
 DEFAULT_RPC_URL_ENV = "ROBINHOOD_DRPC_URL"
+CHAIN_RPC_URL_ENVS = {
+    1: "ETHEREUM_DRPC_URL",
+    56: "BSC_DRPC_URL",
+    4663: DEFAULT_RPC_URL_ENV,
+    8453: "BASE_DRPC_URL",
+}
 
 
 def credential_free_drpc_url(parts):
@@ -231,15 +237,20 @@ def selected_endpoint(args):
     default = PUBLIC_RPC_ENDPOINTS.get(getattr(args, "chain_id", None), "")
     if provider == "public":
         return default, "builtin_public"
-    configured = os.environ.get(args.rpc_url_env, "")
+    explicit_env = getattr(args, "rpc_url_env", None)
+    env_name = explicit_env if explicit_env is not None else CHAIN_RPC_URL_ENVS.get(getattr(args, "chain_id", None))
+    configured = os.environ.get(env_name, "") if env_name else ""
+    # Keep the legacy Robinhood override's missing-key fallback; new explicit
+    # overrides remain strict. Automatic selection only reads the target chain.
+    default_selection = explicit_env is None or explicit_env == DEFAULT_RPC_URL_ENV
     # Never mask an invalid configured value, a missing explicit custom export, or an explicit dRPC request.
     parts = urllib.parse.urlsplit(configured) if configured else None
-    if parts is not None and provider == "generic" and args.rpc_url_env == DEFAULT_RPC_URL_ENV and default \
+    if parts is not None and provider == "generic" and default_selection and default \
             and is_drpc_host(parts.hostname) and credential_free_drpc_url(parts) and not os.environ.get("DRPC_API_KEY", "").strip():
         # A credential-free dRPC URL left behind without its key never blocks the public route; a key carried inside the
         # URL is a misconfiguration that stays named (rpc_url_carries_credential), never masked by the public default.
         return default, "builtin_public_key_missing"
-    if configured or provider == "drpc" or args.rpc_url_env != DEFAULT_RPC_URL_ENV:
+    if configured or provider == "drpc" or not default_selection:
         return configured, "configured"
     return default, "builtin_public" if default else "configured"
 
@@ -820,7 +831,8 @@ class Collector:
 
 
 def add_provider_arguments(p):
-    p.add_argument("--rpc-url-env", default=DEFAULT_RPC_URL_ENV)
+    p.add_argument("--rpc-url-env", default=None,
+                   help="Explicit endpoint environment variable; otherwise select the target chain's configured endpoint")
     p.add_argument("--endpoint-label", default="research-rpc")
     p.add_argument("--provider", choices=("generic", "auto", "drpc", "public"), default="generic",
                    help="generic (auto): configured dRPC when its key is set, else the chain's public default; public: built-in endpoint without credentials; drpc: configured dRPC only")

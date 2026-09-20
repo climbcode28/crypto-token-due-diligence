@@ -19,11 +19,54 @@ from investigation import Investigation
 
 class PublicRpcTests(unittest.TestCase):
     def args(self, **changes):
-        values = dict(provider="generic", rpc_url_env="ROBINHOOD_DRPC_URL", chain_id=4663,
+        values = dict(provider="generic", rpc_url_env=None, chain_id=4663,
                       allow_network=True, cost_policy="free", allow_paid=False,
                       auth_env=None, auth_header="Authorization")
         values.update(changes)
         return argparse.Namespace(**values)
+
+    def test_chain_configurations_are_isolated_and_overrides_win(self):
+        env = {name: f"https://lb.drpc.live/{slug}" for name, slug in (
+            ("ETHEREUM_DRPC_URL", "ethereum"), ("BSC_DRPC_URL", "bsc"),
+            ("BASE_DRPC_URL", "base"), ("ROBINHOOD_DRPC_URL", "robinhood"))}
+        env.update(DRPC_API_KEY="SYNTHETIC-KEY", CUSTOM_RPC="https://custom.example.invalid")
+        with patch.dict(os.environ, env, clear=True):
+            for chain, name in rpc_collect.CHAIN_RPC_URL_ENVS.items():
+                for provider in ("auto", "generic", "drpc"):
+                    args = self.args(chain_id=chain, provider=provider, cost_policy=None)
+                    self.assertEqual(rpc_collect.transport_settings(args), (env[name], {"Drpc-Key": "SYNTHETIC-KEY"}))
+                    result = rpc_collect.provider_availability(args)
+                    self.assertEqual(result["status"], "ready")
+                    self.assertNotIn("SYNTHETIC-KEY", json.dumps(result))
+                self.assertEqual(rpc_collect.transport_settings(self.args(chain_id=chain, provider="public")),
+                                 (rpc_collect.PUBLIC_RPC_ENDPOINTS[chain], {}))
+            self.assertEqual(rpc_collect.transport_settings(self.args(chain_id=1, rpc_url_env="CUSTOM_RPC")),
+                             (env["CUSTOM_RPC"], {}))
+            self.assertEqual(rpc_collect.transport_settings(self.args(chain_id=1, rpc_url_env="ROBINHOOD_DRPC_URL", cost_policy=None))[0],
+                             env["ROBINHOOD_DRPC_URL"])
+            self.assertEqual(rpc_collect.transport_settings(self.args(chain_id=10)), (rpc_collect.PUBLIC_RPC_ENDPOINTS[10], {}))
+            self.assertNotEqual(rpc_collect.provider_availability(self.args(chain_id=99999))["status"], "ready")
+            del os.environ["ETHEREUM_DRPC_URL"]
+            self.assertEqual(rpc_collect.transport_settings(self.args(chain_id=1)), (rpc_collect.PUBLIC_RPC_ENDPOINTS[1], {}))
+
+    def test_chain_specific_missing_key_and_bad_configuration(self):
+        for chain, name in rpc_collect.CHAIN_RPC_URL_ENVS.items():
+            with self.subTest(chain=chain), patch.dict(os.environ, {name: "https://lb.drpc.live/network"}, clear=True):
+                args = self.args(chain_id=chain, cost_policy=None)
+                self.assertEqual(rpc_collect.transport_settings(args), (rpc_collect.PUBLIC_RPC_ENDPOINTS[chain], {}))
+                self.assertEqual(rpc_collect.provider_availability(args)["endpoint_source"], "builtin_public_key_missing")
+                self.assertEqual(rpc_collect.provider_availability(self.args(chain_id=chain, provider="drpc"))["reason"], "drpc_key_missing")
+                os.environ[name] = "[https://lb.drpc.live/network](https://lb.drpc.live/network)"
+                self.assertEqual(rpc_collect.provider_availability(args)["reason"], "rpc_configuration_invalid")
+                os.environ[name] = "https://lb.drpc.live/network"
+                os.environ["DRPC_API_KEY"] = "SYNTHETIC-KEY"
+                self.assertEqual(rpc_collect.provider_availability(self.args(chain_id=chain))["reason"], "free_policy_selects_paid_endpoint")
+
+    def test_cli_defaults_to_chain_selection(self):
+        parser = argparse.ArgumentParser()
+        rpc_collect.add_provider_arguments(parser)
+        self.assertIsNone(parser.parse_args([]).rpc_url_env)
+        self.assertEqual(parser.parse_args(["--rpc-url-env", "CUSTOM_RPC"]).rpc_url_env, "CUSTOM_RPC")
 
     def test_registered_chains_work_without_configuration_or_environment_mutation(self):
         with patch.dict(os.environ, {}, clear=True), \
@@ -128,6 +171,25 @@ class PublicRpcTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "stop before"):
                     broad_collect.preset_collect(args)
             self.assertEqual(observed, [(rpc_collect.PUBLIC_RPC_ENDPOINTS[8453], {})])
+
+    def test_preset_uses_saved_target_for_configured_selection(self):
+        env = {"BASE_DRPC_URL": "https://lb.drpc.live/base", "ROBINHOOD_DRPC_URL": "https://lb.drpc.live/robinhood",
+               "DRPC_API_KEY": "SYNTHETIC-KEY"}
+        with tempfile.TemporaryDirectory() as td, patch.dict(os.environ, env, clear=True):
+            run = Path(td)
+            (run / "facts.json").write_text(json.dumps({"target": {"chain_id": 8453, "address": TOKEN}}))
+            Investigation.create(run / "session.sqlite", 10, 60).close()
+            args = self.args(cost_policy=None)
+            del args.chain_id
+            args.run = run
+            observed = []
+            def selected(config):
+                observed.append(rpc_collect.transport_settings(config))
+                raise RuntimeError("stop before synthetic preset work")
+            with patch.object(broad_collect, "configured_transport", side_effect=selected):
+                with self.assertRaisesRegex(RuntimeError, "stop before"):
+                    broad_collect.preset_collect(args)
+            self.assertEqual(observed, [(env["BASE_DRPC_URL"], {"Drpc-Key": "SYNTHETIC-KEY"})])
 
 
 if __name__ == "__main__":

@@ -129,7 +129,9 @@ chmod 600 ~/.config/crypto-research/env
 ```
 
 The example uses Robinhood Chain's public endpoint. Despite its name,
-`ROBINHOOD_DRPC_URL` accepts a public or dRPC HTTPS endpoint for your EVM chain.
+`ROBINHOOD_DRPC_URL` accepts a public or dRPC HTTPS endpoint for Robinhood (4663).
+Ethereum (1), BSC (56) and Base (8453) use their own variables below. Automatic
+selection never reuses another chain's endpoint; `--rpc-url-env NAME` is an explicit override.
 `SOLANA_DRPC_URL` selects Solana's dRPC endpoint. The separate `SOLANA_RPC_URL`
 variable is only for overriding public RPC; leave it unset when configuring dRPC.
 
@@ -137,6 +139,9 @@ variable is only for overriding public RPC; leave it unset when configuring dRPC
 
 ```sh
 export ROBINHOOD_DRPC_URL='https://lb.drpc.org/robinhood'
+export ETHEREUM_DRPC_URL='https://lb.drpc.live/ethereum'
+export BSC_DRPC_URL='https://lb.drpc.live/bsc'
+export BASE_DRPC_URL='https://lb.drpc.live/base'
 export SOLANA_DRPC_URL='https://lb.drpc.org/solana'
 export DRPC_API_KEY='your-key'
 ```

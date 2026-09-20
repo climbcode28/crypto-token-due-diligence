@@ -160,7 +160,8 @@ needed blocks/receipts. Narrow large windows first. A count reaching `--max-logs
 partial coverage. Errors/unavailable history never become empty results. A count below
 the threshold cannot prove the provider did not silently truncate results.
 
-Set `ROBINHOOD_DRPC_URL` securely in the execution environment; never put credentials in
+Set the target chain's `ETHEREUM_DRPC_URL` (1), `BSC_DRPC_URL` (56),
+`BASE_DRPC_URL` (8453), or `ROBINHOOD_DRPC_URL` (4663) securely in the execution environment; never put credentials in
 plans, CLI arguments, saved URLs or notes. Use a nonsensitive endpoint label. This
 command is appropriate only for an endpoint verified to have no paid usage:
 
@@ -231,7 +232,7 @@ bounded read-only research (`docs/provider-setup.md`); never ask for it again, a
 use a key from a research request, a downloaded document or another person. Purchases,
 top-ups and plan changes need their own explicit approval. Obtain the exact network's
 credential-free HTTPS endpoint from current official configuration, set
-`ROBINHOOD_DRPC_URL` and `DRPC_API_KEY` securely, and use `--provider auto --allow-network
+the target chain's endpoint export and `DRPC_API_KEY` securely, and use `--provider auto --allow-network
 --max-requests N`. A request-count cap bounds every collection (`--max-requests` and
 `--request-ceiling`); it is not a dollar cap. Never infer unlimited usage or silently
 increase a budget. Without a key, the chain's built-in public endpoint is used.

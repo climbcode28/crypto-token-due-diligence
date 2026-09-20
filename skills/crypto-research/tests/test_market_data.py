@@ -449,12 +449,37 @@ class ProviderBoundaryTests(unittest.TestCase):
     def test_evm_existing_configuration_matching_wrong_chain_and_missing_key(self):
         env={"ROBINHOOD_DRPC_URL":"https://lb.drpc.org/robinhood","DRPC_API_KEY":"synthetic-test-key"}
         selected=self.check(self.evm(),env);self.assertEqual(selected["provider"],"drpc");self.assertEqual(selected["status"],"ready")
-        self.assertEqual(self.check(self.evm(chain_id=1),env)["reason"],"chain_context_mismatch")
+        self.assertEqual(self.check(self.evm(configured_chain_id=1),env)["reason"],"chain_context_mismatch")
         self.assertEqual(self.check(self.evm(provider="public"),env)["provider"],"public")
         self.assertEqual(self.check(self.evm(),{"ROBINHOOD_DRPC_URL":env["ROBINHOOD_DRPC_URL"]})["provider"],"public")
         self.assertEqual(self.check(self.evm(),{})["provider"],"public")
         self.assertEqual(selected["network_requests"],0);self.assertFalse(selected["provider_tested"])
         self.assertNotIn("synthetic-test-key",json.dumps(selected))
+    def test_evm_chain_specific_endpoints_are_selected_without_cross_chain_fallback(self):
+        variables = {1: "ETHEREUM_DRPC_URL", 56: "BSC_DRPC_URL", 8453: "BASE_DRPC_URL", 4663: "ROBINHOOD_DRPC_URL"}
+        slugs = {1: "ethereum", 56: "bsc", 8453: "base", 4663: "robinhood"}
+        env = {name: "https://lb.drpc.live/" + slugs[chain] for chain, name in variables.items()}
+        env["DRPC_API_KEY"] = "synthetic-secret-canary"
+        for chain, name in variables.items():
+            with self.subTest(chain=chain):
+                req = self.evm(chain_id=chain, configured_chain_id=chain)
+                selected = self.check(req, env)
+                self.assertEqual((selected["status"], selected["provider"]), ("ready", "drpc"))
+                self.assertEqual(selected["network_requests"], 0)
+                self.assertFalse(selected["provider_tested"])
+                self.assertNotIn("synthetic-secret-canary", json.dumps(selected))
+                self.assertNotIn("https://", json.dumps(selected))
+                self.assertEqual(self.check({**req, "configured_chain_id": 999}, env)["reason"], "chain_context_mismatch")
+                self.assertEqual(self.check({**req, "configured_chain_id": None}, env)["reason"], "chain_context_mismatch")
+                self.assertEqual(self.check({**req, "provider": "public"}, env)["provider"], "public")
+                self.assertEqual(self.check(req, {k: v for k, v in env.items() if k != "DRPC_API_KEY"})["provider"], "public")
+                # Other configured chains must never substitute for this chain's missing endpoint.
+                self.assertEqual(self.check(req, {k: v for k, v in env.items() if k != name})["provider"], "public")
+                bad = self.check(req, {**env, name: "[https://lb.drpc.live/base](https://lb.drpc.live/base)"})
+                self.assertNotEqual(bad["status"], "ready")
+                # An invalid selected URL cannot be hidden by another chain's valid URL.
+                self.assertEqual(bad["network_requests"], 0)
+
     def test_solana_current_broad_config_not_legacy_selection(self):
         req={"family":"solana","provider":"auto","allow_network":True}
         env={"DRPC_API_KEY":"synthetic-test-key","SOLANA_DRPC_URL":"https://lb.drpc.org/solana"}

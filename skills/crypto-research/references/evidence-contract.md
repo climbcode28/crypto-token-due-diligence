@@ -470,7 +470,10 @@ context check, not an on-chain chain-ID proof. The configuration functions run i
 process with inherited environment and return no endpoint/key values. Nothing is sourced or changed
 implicitly; caller examples are in sources.md.
 
-Phase 2 reuses maintained EVM `provider_availability`/`selected_endpoint` and Solana broad
+Market helper 1.1.1 reuses maintained EVM `provider_availability`/`selected_endpoint` without a
+forced endpoint variable: chains 1/56/8453/4663 select `ETHEREUM_DRPC_URL`/`BSC_DRPC_URL`/
+`BASE_DRPC_URL`/`ROBINHOOD_DRPC_URL`, respectively. It retains the explicit configured-chain
+context check and uses Solana broad
 `public_config`; it does not use the retired Solana selection path or copy collector implementations.
 Tests use synthetic environment values. `ready`, zero requests and `provider_tested: false` prove
 only local configuration. A wrong/unknown configured-chain context remains unavailable. Public/free
